@@ -41,7 +41,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--signal);outline-off
 .hero{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:end;padding-block:clamp(28px,5vw,64px) clamp(48px,7vw,96px)}
 .kicker{font-weight:700;font-size:clamp(16px,1.8vw,19px);margin:0 0 18px;color:var(--mute)}
 h1{font-family:var(--display);font-weight:800;font-style:italic;line-height:.8;margin:0;font-size:clamp(76px,13vw,168px)}
-h1 span{display:block}
+h1 span{display:block;background:linear-gradient(180deg,#ffe94a 0%,#d9e23a 45%,#a8cf2b 100%);background-size:100% 300%;-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 span:nth-child(2){background-position:0 50%}
+h1 span:nth-child(3){background-position:0 100%}
 .topic{margin:clamp(22px,3vw,30px) 0 0;font-weight:700;font-size:clamp(18px,2vw,22px)}
 .when{margin:10px 0 0;font-family:var(--display);font-style:italic;font-weight:700;font-size:clamp(28px,4vw,46px);line-height:1.1}
 .when span{color:var(--mute)}
@@ -112,6 +114,8 @@ footer img{height:72px;width:auto;max-width:100%}
   .sched time{text-align:start;font-size:18px}
 }
 /* Glitch: the pointer tears the headings into displaced slices */
+h1 .gl::before,h1 .gl::after{background:inherit;-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 .gl.on::after{color:transparent;opacity:.7}
 .gl{position:relative}
 .gl::before,.gl::after{content:attr(data-text);position:absolute;inset:0;pointer-events:none;visibility:hidden;color:inherit;white-space:inherit}
 .gl.on{transform:translate(var(--j,0),0) skewX(var(--k,0deg))}
